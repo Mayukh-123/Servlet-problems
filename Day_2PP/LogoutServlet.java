@@ -1,0 +1,21 @@
+import java.io.*;
+import jakarta.servlet.*;
+import jakarta.servlet.http.*;
+import jakarta.servlet.annotation.WebServlet;
+
+@WebServlet("/logout")
+public class LogoutServlet extends HttpServlet {
+
+    protected void doGet(HttpServletRequest req,
+                         HttpServletResponse resp)
+                         throws ServletException, IOException {
+
+        HttpSession s = req.getSession(false);
+
+        if (s != null) {
+            s.invalidate();
+        }
+
+        resp.sendRedirect("login.html");
+    }
+}
